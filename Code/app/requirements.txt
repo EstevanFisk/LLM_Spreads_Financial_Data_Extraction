@@ -1,0 +1,17 @@
+streamlit
+pandas
+python-dotenv
+google-cloud-aiplatform
+google-generativeai
+extra-streamlit-components
+
+# System / Deployment
+modal
+
+# Robustness / Docling Dependencies
+opencv-python-headless
+python-bidi
+lxml
+rapidocr-onnxruntime
+pypdfium2
+

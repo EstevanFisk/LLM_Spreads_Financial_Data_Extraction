@@ -1,0 +1,27 @@
+[
+    {
+        "markdown_file": "ctva-20231231.md",
+        "gold_file": "ctva-20231231.json",
+        "prompt_year": "2023"
+    },
+    {
+        "markdown_file": "fast-20241231.md",
+        "gold_file": "fast-20241231.json",
+        "prompt_year": "2024"
+    },
+    {
+        "markdown_file": "psa-20201231x10k.md",
+        "gold_file": "psa-20201231.json",
+        "prompt_year": "2020"
+    },
+    {
+        "markdown_file": "syy-20240629.md",
+        "gold_file": "syy-20240629.json",
+        "prompt_year": "2024"
+    },
+    {
+        "markdown_file": "targa_20241231.md",
+        "gold_file": "targa_20241231.json",
+        "prompt_year": "2024"
+    }
+]

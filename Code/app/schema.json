@@ -1,0 +1,18 @@
+{
+    "company_name": "string",
+    "spread_year": "string",
+    "spread_month": "string",
+    "currency": "string",
+    "rounding": "string",
+    "statement_of_income": {
+        "total_revenue": "number",
+        "cost_of_goods_sold": "number",
+        "gross_profit": "number",
+        "net_income": "number"
+    },
+    "balance_sheet": {
+        "total_assets": "number",
+        "total_liabilities": "number",
+        "total_equity": "number"
+    }
+}

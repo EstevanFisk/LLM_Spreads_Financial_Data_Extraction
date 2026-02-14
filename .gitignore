@@ -1,0 +1,45 @@
+.env
+**/.env*
+__pycache__/
+*.jsonl
+# Ignore your local data but keep the structure
+data/processed/*
+*.pyc
+venv/
+# --- Streamlit ---
+# Local streamlit credentials and config
+.streamlit/config.toml
+.streamlit/secrets.toml
+
+
+!data/processed/.gitkeep
+!**/.env.example
+
+# --- Keep Folders but Ignore Contents ---
+financials/*
+!financials/.gitkeep
+
+tax_returns/*
+!tax_returns/.gitkeep
+
+Code/Model_Tuning/data/gold_drafts/*
+!Code/Model_Tuning/data/gold_drafts/.gitkeep
+
+Code/Model_Tuning/data/gold_test/*
+!Code/Model_Tuning/data/gold_test/.gitkeep
+
+Code/Model_Tuning/data/processed/*
+!Code/Model_Tuning/data/processed/.gitkeep
+
+# --- Auto-Generated & Cache (Fully Ignored) ---
+**/cache/
+**/document_cache/
+*.pkl
+Code/Model_Tuning/benchmark_debug.json
+Code/Model_Tuning/data/raw_markdown/
+
+# --- File Types ---
+# Ignore all PDFs by default to prevent leaking sensitive docs
+*.pdf
+# Exception: Keep the example file required by the app
+!Code/app/fast-20241231.pdf
