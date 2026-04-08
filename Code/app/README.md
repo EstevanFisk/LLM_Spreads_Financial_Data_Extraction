@@ -1,6 +1,6 @@
 # LLM Spreads - Financial Data Extraction App
 
-This directory contains the Streamlit application for extracting structured financial data from PDF reports (10-K, 10-Q, Earnings) using Gemini 2.0 Flash and Vertex AI.
+This directory contains the Streamlit application for extracting structured financial data from PDF reports (10-K, 10-Q, Earnings) using Gemini 2.5 Flash and Vertex AI.
 
 ## Project Structure
 

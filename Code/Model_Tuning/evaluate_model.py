@@ -26,8 +26,8 @@ load_dotenv()
 # --- Configuration ---
 PROJECT_ID = os.getenv("GCP_PROJECT_ID", "spreads-llm")
 LOCATION = os.getenv("GCP_REGION", "us-central1")
-BASE_MODEL_ID = os.getenv("BASE_MODEL_NAME", "gemini-2.0-flash-001")
-TUNED_MODEL_DISPLAY_NAME = os.getenv("TUNED_MODEL_NAME", "spreads_llm2")
+BASE_MODEL_ID = os.getenv("BASE_MODEL_NAME", "gemini-2.5-flash")
+TUNED_MODEL_DISPLAY_NAME = os.getenv("TUNED_MODEL_NAME", "spreads_llm3")
 ENDPOINT_ID = os.getenv("VERTEX_ENDPOINT_ID") # Must be set in .env
 TEST_DATA_DIR = "data/processed/test_markdown"
 GOLD_DATA_DIR = "data/gold_test"

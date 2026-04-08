@@ -2,7 +2,7 @@
 
 **LLM Spreads** is a high-performance pipeline designed to transform unstructured financial PDF reports (10-Ks, 10-Qs, Earnings) into structured, institutional-grade JSON data. 
 
-By combining **Gemini 2.0 Flash**, **Docling** for layout-aware parsing, and a multi-agent verification workflow, this project automates the "spreading" of financial statements with a focus on logical consistency and schema adherence.
+By combining **Gemini 2.5 Flash**, **Docling** for layout-aware parsing, and a multi-agent verification workflow, this project automates the "spreading" of financial statements with a focus on logical consistency and schema adherence.
 
 ---
 
@@ -13,7 +13,7 @@ The project is structured into two distinct modules that bridge the gap between 
 ### 1. Model Tuning & Extraction (`/Code/Model_Tuning`)
 The "Laboratory" where the extraction logic is refined.
 * **Parsing**: Uses `docling` to convert complex financial PDFs into clean Markdown.
-* **Fine-Tuning**: Supervised Fine-Tuning (SFT) of `gemini-2.0-flash-001` on Vertex AI using custom financial datasets.
+* **Fine-Tuning**: Supervised Fine-Tuning (SFT) of `gemini-2.5-flash` on Vertex AI using custom financial datasets.
 * **Evaluation**: A rigorous benchmarking suite using `gpt-5.2` as a judge to score models on numeric accuracy, logic, and style.
 
 ### 2. Financial Spreads App (`/Code/app`)
@@ -53,9 +53,9 @@ graph TD
 
 ## 📈 Benchmarking Results (Feb 2026)
 
-The tuned model (**spreads_llm2**) was tested against the base Gemini 2.0 Flash model. While the base model is highly capable, the tuned version provides a critical edge in formatting and stylistic alignment.
+The tuned model (**spreads_llm3**) was tested against the base Gemini 2.5 Flash model. While the base model is highly capable, the tuned version provides a critical edge in formatting and stylistic alignment.
 
-| Metric | Base Model (Gemini 2.0 Flash) | Tuned Model (`spreads_llm2`) |
+| Metric | Base Model (Gemini 2.5 Flash) | Tuned Model (`spreads_llm3`) |
 | :--- | :---: | :---: |
 | **Critical Numeric** | 9.60 | 9.60 |
 | **Schema Adherence** | 10.00 | 10.00 |

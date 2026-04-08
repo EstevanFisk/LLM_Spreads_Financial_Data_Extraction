@@ -123,7 +123,7 @@ class FinancialAgent(BaseAgent):
 class VerificationAgent(BaseAgent):
     """
     Validation Agent uses the Base Model (typically GPT-4o or high-end Gemini) to verify the work.
-    For this app, we will use the same Base Model (Gemini 2.0 Flash) but with a different persona prompt.
+    For this app, we will use the same Base Model (Gemini 2.5 Flash) but with a different persona prompt.
     """
     def _fix_types(self, data: Any) -> Any:
         """
@@ -183,7 +183,7 @@ class SecurityAgent(BaseAgent):
     """
     Scans the input text for malicious prompts, injection attacks, or jailbreak attempts.
     """
-    def __init__(self, model_name: str = "gemini-2.0-flash-001"):
+    def __init__(self, model_name: str = "gemini-2.5-flash"):
         super().__init__(model_name)
 
     def verify_safety(self, markdown_content: str) -> Dict[str, Union[bool, str]]:

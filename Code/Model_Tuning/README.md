@@ -1,7 +1,7 @@
 # LLM Spreads: Model Tuning and Extraction
 
 ## Project Overview
-This module (`Model_Tuning`) focuses on fine-tuning a Large Language Model (Gemini 2.0 Flash) to reliably extract structured financial data from complex markdown financial reports.
+This module (`Model_Tuning`) focuses on fine-tuning a Large Language Model (Gemini 2.5 Flash) to reliably extract structured financial data from complex markdown financial reports.
 
 ## Core Components
 
@@ -16,13 +16,13 @@ This module (`Model_Tuning`) focuses on fine-tuning a Large Language Model (Gemi
 - **Output**: Generates `tuning_data.jsonl`, which is used for supervised fine-tuning.
 
 ### 3. Model Tuning
-- **Model**: `gemini-2.0-flash-001` (tuned on Vertex AI).
-- **Tuned Model Name**: `spreads_llm2`
+- **Model**: `gemini-2.5-flash` (tuned on Vertex AI).
+- **Tuned Model Name**: `spreads_llm3`
 - **Resource ID**: `projects/${PROJECT_NUMBER}/locations/${LOCATION}/models/${MODEL_ID}`
 - **Task**: Supervised Fine-Tuning (SFT) to improve adherence to the JSON schema and extraction accuracy.
 
 ### 4. Benchmarking & Evaluation (`evaluate_model.py`)
-- **Benchmark**: Compares the Tuned Model (`spreads_llm`) against the Base Model (`gemini-2.0-flash-001`).
+- **Benchmark**: Compares the Tuned Model (`spreads_llm`) against the Base Model (`gemini-2.5-flash`).
 - **Judge**: Uses `gpt-5.2` as a judge to evaluate extraction correctness when ground truth is ambiguous.
 - **Validation**: uses a strict deduction rubric including formatted scoring for Critical Numeric, Schema Adherence, Accounting Logic, and Format/Style. It also validates logical consistency (e.g., `Net Income = Revenue - Expenses`).
 - **Reports**: Generates `comparison_report.md` detailing pass/fail rates and specific errors.
@@ -38,11 +38,11 @@ Defines the strict JSON structure for extraction, including fields for Income St
 
 ## Current Status (Feb 2026)
 - **Status**: Operational
-- **Milestone**: Successfully tuned and evaluated Gemini 2.0 Flash on financial extraction tasks.
+- **Milestone**: Successfully tuned and evaluated Gemini 2.5 Flash on financial extraction tasks.
 
 ## Results & Findings
 
-| Metric | Base Model (`gemini-2.0-flash-001`) | Tuned Model (`spreads_llm`) |
+| Metric | Base Model (`gemini-2.5-flash`) | Tuned Model (`spreads_llm`) |
 | :--- | :---: | :---: |
 | **Critical Numeric** | 9.60 | 9.60 |
 | **Schema Adherence** | 10.00 | 10.00 |

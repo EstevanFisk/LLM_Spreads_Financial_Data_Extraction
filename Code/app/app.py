@@ -57,7 +57,7 @@ st.markdown("""
 
 # Application Header
 st.title("📊 LLM Spreads: Financial Data Extraction")
-st.markdown("Upload a financial report (PDF) to extract structured data using Gemini 2.0 Flash.")
+st.markdown("Upload a financial report (PDF) to extract structured data using Gemini 2.5 Flash.")
 
 # --------------------------
 # SIDEBAR CONFIGURATION
@@ -77,12 +77,12 @@ with st.sidebar:
     # Model Selection Toggle
     model_choice = st.radio(
         "Choose Model:",
-        ("Base Model (Gemini 2.0 Flash)", "Tuned Model (spreads_llm2)"),
+        ("Base Model (Gemini 2.5 Flash)", "Tuned Model (spreads_llm3)"),
         index=0
     )
     
     # Logic for Tuned Model Warning
-    if model_choice == "Tuned Model (spreads_llm2)":
+    if model_choice == "Tuned Model (spreads_llm3)":
         st.error("⚠️ Restricted Access Warning")
         st.warning(
             "**Use of this model requires contact with the author to provide you special access.**\n\n"
@@ -166,10 +166,10 @@ if active_file_bytes:
         if run_pressed and doc_processed:
             
             # Determine Model Config
-            model_name = "gemini-2.0-flash-001"
+            model_name = "gemini-2.5-flash"
             tuned_endpoint = None
             
-            if model_choice == "Tuned Model (spreads_llm2)":
+            if model_choice == "Tuned Model (spreads_llm3)":
                 tuned_endpoint = os.getenv("VERTEX_ENDPOINT_ID")
                 if not tuned_endpoint:
                     st.error("❌ Tuned Model Endpoint ID not found in environment variables.")
@@ -199,7 +199,7 @@ if active_file_bytes:
                     
                     # 3. Verification Agent
                     status.write("🧐 **Verification Agent**: Reviewing data against source...")
-                    verifier = VerificationAgent(model_name="gemini-2.0-flash-001") # Verifier always uses base model
+                    verifier = VerificationAgent(model_name="gemini-2.5-flash") # Verifier always uses base model
                     final_data = verifier.verify_extraction(st.session_state['markdown_text'], raw_data)
                     status.write("✅ Verification Complete.")
                     
